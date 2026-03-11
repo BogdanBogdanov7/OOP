@@ -31,11 +31,15 @@ std::ifstream inFile("data.txt");  // За четене
 std::string line;
 std::getline(inFile, line);
 ```
-🏗️ 4. Структури (struct) и Изброявания (enum)СтруктуриИзползваме ги за групиране на логически свързани данни.C++struct Student {
+
+🏗️ 4. Структури (struct) и Изброявания (enum)СтруктуриИзползваме ги за групиране на логически свързани данни.
+```
+struct Student {
     std::string name;
     double grade;
     Status currentStatus;
 };
+```
 Enum Class (Модерният начин)Предпазва от конфликти на имена и прави кода четим.C++enum class Status {
     Active,
     Graduated,
