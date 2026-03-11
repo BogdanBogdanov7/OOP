@@ -1,0 +1,3 @@
+Pod_Igoto Ivan_Vazov 25.50 0
+Tyutyun Dimitar_Dimov 32.00 0
+C++_Basics Bjarne_Stroustrup 55.20 1
