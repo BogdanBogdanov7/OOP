@@ -19,7 +19,9 @@ delete dynamicInt;            // Освобождаване (Задължите�
 | const int* const ptr | И двете |Пълна защита на данните и адреса. |
 
 ** 📁 3. Файлови потоци (fstream)
-Работата с файлове е идентична с работата със стандартния вход/изход (cin/cout).C++#include <fstream>
+Работата с файлове е идентична с работата със стандартния вход/изход (cin/cout).
+```
+#include <fstream>
 
 std::ofstream outFile("data.txt"); // За писане
 outFile << "Здравей, файл!";
@@ -28,6 +30,7 @@ outFile.close();
 std::ifstream inFile("data.txt");  // За четене
 std::string line;
 std::getline(inFile, line);
+```
 🏗️ 4. Структури (struct) и Изброявания (enum)СтруктуриИзползваме ги за групиране на логически свързани данни.C++struct Student {
     std::string name;
     double grade;
