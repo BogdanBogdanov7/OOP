@@ -4,7 +4,7 @@
 enum class BookStatus
 {
     Available = 0,
-    Loaden = 1
+    Loaded = 1
 };
 
 struct Book
