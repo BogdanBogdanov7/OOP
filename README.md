@@ -55,6 +55,41 @@ std::getline(inFile, line);
 | Текстов файл | Hello 25 |
 | Двоичен файл | 01001000 01100101 ... |
 
+### Отваряне на двоичен файл
+За работа с двоични файлове в C++ се използват файлови потоци с флага ios::binary.
+За запис:
+```
+#include <fstream>
+using namespace std;
+
+ofstream file("data.bin", ios::binary);
+```
+За четене:
+```
+ifstream file("data.bin", ios::binary);
+```
+
+### Записване в двоичен файл
+Записването става чрез функцията write().
+```
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    int number = 42;
+
+    ofstream file("data.bin", ios::binary);
+    file.write((char*)&number, sizeof(number));
+
+    file.close();
+}
+```
+#### Обяснение:
+* write() записва суровите байтове от паметта
+* (char*)&number преобразува адреса към указател към байтове
+* sizeof(number) определя колко байта да се запишат
+
 ## 🏗️ 5. Структури (struct) и Изброявания (enum)
 ### Структури
 Използваме ги за групиране на логически свързани данни.
