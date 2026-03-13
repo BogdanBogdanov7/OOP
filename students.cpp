@@ -49,7 +49,7 @@ int main()
     std::cout << std::endl;
 
     std::cout << "Age: " << s.age;
-    std::cout << std::endl;;
+    std::cout << std::endl;
 
     std::cout << "Grade: " << s.grade;
     std::cout << std::endl;
