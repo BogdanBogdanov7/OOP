@@ -121,6 +121,7 @@ ofstream file("data.bin", ios::binary | ios::out);
 Какво означава:
 * ios::binary -> файлът се отваря в двоичен режим
 * ios::out -> файлът се отваря за запис
+
 *Пример:*
 ```
 int number = 10;
