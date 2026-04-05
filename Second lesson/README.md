@@ -141,15 +141,76 @@ public:
 ### Move семантики и оператори
 Move семантиките оптимизират работата с паметта, като избягва тежки копия на големи обекти. Вместо да копираме масив, просто прехвърляме указателя към него в новия обект.
 
+#### Пример:
+```
+#include <utility>
+
+class ResourceManager {
+    int* data;
+public:
+    // 1. Default Constructor
+    ResourceManager() : data(new int(0)) {}
+
+    // 2. Explicit Constructor (предотвратява неявно преобразуване)
+    explicit ResourceManager(int val) : data(new int(val)) {}
+
+    // 3. Copy Constructor (Deep copy)
+    ResourceManager(const ResourceManager& other)
+    {
+        data = new int(*other.data);
+    }
+
+    // 4. Move Constructor (Прехвърляне на собственост)
+    ResourceManager(ResourceManager&& other) noexcept : data(nullptr)
+    {
+        data = other.data;  // "Крадем" ресурса
+        other.data = nullptr; // Оставяме другия обект в безопасно състояние
+    }
+
+    // 5. Destructor
+    ~ResourceManager()
+    {
+        delete data;
+    }
+
+    // Move Assignment Operator
+    ResourceManager& operator=(ResourceManager&& other) noexcept
+    {
+        if (this != &other)
+        {
+            delete data;
+            data = other.data;
+            other.data = nullptr;
+        }
+        return *this;
+    }
+};
+```
+
 ## ⚠️ 7. Изключения *(Exceptions)*
 Механизъм за управление на грешки по време на изпълнение. Използва се блока `try-catch`
+#### Пример:
 ```
-try
+#include <stdexcept>
+#include <iostream>
+
+void validateAge(int age)
 {
-    if (error_condition) throw std::runtime_error("Грешка!");
+    if (age < 0)
+    {
+        throw std::invalid_argument("Възрастта не може да бъде отрицателна!");
+    }
 }
-catch (const std::exception& e)
+
+int main()
 {
-    std::cerr << e.what() << std::endl;
+    try
+    {
+        validateAge(-5);
+    } catch (const std::exception& e)
+    {
+        std::cerr << "Хваната грешка: " << e.what() << std::endl;
+    }
+    return 0;
 }
 ```
