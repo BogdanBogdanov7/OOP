@@ -24,7 +24,7 @@ public:
         {
             delete data;
             data = other.data;
-            other.data = nullptr;
+            other.data = nullptr;s
         }
         return *this;
     }
