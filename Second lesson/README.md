@@ -10,6 +10,46 @@
 * Експлицитна (Explicit/Full): Пълно пренаписване на шаблона за конкретен тип (напр. специално поведение за bool или char*).
 * Специализиране само на част от параметрите (напр. шаблон за указатели T* или за конкретен аргумент в шаблон с много параметри).
 
+### Основни примери:
+```
+#include <iostream>
+#include <cstring>
+
+// 1. Основен шаблон (Generic Template)
+template <typename T>
+class Formatter {
+public:
+    void print(T value)
+    {
+        std::cout << "Generic: " << value << std::endl;
+    }
+};
+
+// 2. Експличитна (пълна) специализация за const char*
+// Използва се за специфично поведение при низове
+template <>
+class Formatter<const char*>
+{
+public:
+    void print(const char* value)
+    {
+        std::cout << "String: [" << value << "]" << std::endl;
+    }
+};
+
+// 3. Частична специализация за указатели
+// Прилага се за всякакъв тип T, ако е подаден като указател
+template <typename T>
+class Formatter<T*>
+{
+public:
+    void print(T* value)
+    {
+        std::cout << "Pointer at: " << value << " with value: " << *value << std::endl;
+    }
+};
+```
+
 ## ❓ 2. Разликата между процедурното програмиране и ООП
 | Характеристика | Процедурно програмиране | ООП |
 | -------------- | ----------------------- | --- |
@@ -55,6 +95,36 @@ public:
 
 #### Оператори за достъп (getters & setters)
 Използват се за контролиран достъп до `private` променливи, подсигурявайки енкапсулацията.
+
+#### Пример:
+```
+class Account {
+private:
+    double balance; // Капсулирана променлива
+
+public:
+    // Конструктор
+    Account(double balance)
+    {
+        // 'this->balance' е член-променливата, 'balance' е параметърът
+        this->balance = balance; 
+    }
+
+    // Гетър: Маркиран като const, защото не променя състоянието на обекта
+    double getBalance() const
+    {
+        return this->balance; // Неявно използване на this (може и без него)
+    }
+
+    // Сетър: Променя обекта
+    void deposit(double amount) {
+        if (amount > 0)
+        {
+            this->balance += amount; 
+        }
+    }
+};
+```
 
 ## 🔑 5. Модификатори за достъп
 * public: Глобални (т.е. достъпни от всякъде)
