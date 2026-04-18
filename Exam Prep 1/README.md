@@ -64,6 +64,6 @@ mage.map([](Skill& s)
   {
     s.setManaCost(s.getManaCost() - 10);
   }
-};
+});
 //преди map-а максималната мана беше 50 (FireBall). След map-а, Fireball струва 40 мана.
 std::cout << mage.maxManaRequired(); //очакван изход: 40
