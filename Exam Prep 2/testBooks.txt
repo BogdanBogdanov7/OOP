@@ -1,5 +1,5 @@
-Pod_igoto  Ivan_Vazov  500
-Rana  Milos_Crnjanski  300 
+Pod_igoto Ivan_Vazov 500
+Rana Milos_Crnjanski 300 
 Tihiqt_Don Mihail_Sholohov 1200
 Odiseq Omir 450
 Hamlet Shakespeare 200
